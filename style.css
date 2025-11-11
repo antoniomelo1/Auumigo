@@ -1,0 +1,567 @@
+:root {
+    --cor-fundo: #FFF8F0;
+    --cor-texto: #333333;
+    --cor-destaque: #FF6F61; /* Vermelho/Laranja para destaque e títulos */
+    --cor-botao: #38a89b; /* Verde Água - Cor principal de botões e header */
+    --cor-secundaria: #A8DADC; /* Azul Claro/Ciano para botões secundários */
+    --cor-footer: #4A90E2; /* Azul para o footer */
+    --cor-card: white;
+}
+
+/* Base e Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    scroll-behavior: smooth; /* Suaviza a rolagem para as âncoras (links internos) */
+}
+
+/* Header e Navegação */
+header {
+    background-color: var(--cor-botao);
+    padding: 20px 40px; 
+    color: white;
+    position: sticky; 
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+header img {
+    width: 80px; 
+    height: 80px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 3px solid white;
+    margin-right: 20px;
+}
+
+header h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    margin: 0;
+}
+
+header nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Para navegação em telas menores */
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+header nav a:hover {
+    color: var(--cor-destaque);
+}
+
+/* Seções Padrão */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+section h2 {
+    color: var(--cor-destaque);
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.secondary-section {
+    background-color: #F0F8FF;
+}
+
+/* Estilo dos Botões CTA */
+.button-cta, .button-secondary {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
+    margin: 10px;
+}
+
+.button-cta {
+    background-color: var(--cor-botao);
+    color: white;
+    border: 2px solid var(--cor-botao);
+}
+
+.button-cta:hover {
+    background-color: #3cb0a3;
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-secundaria);
+}
+
+.button-secondary:hover {
+    background-color: #90c7c9;
+    transform: translateY(-2px);
+}
+
+/* 1. INÍCIO (Hero Section) */
+#inicio {
+    background: linear-gradient(rgba(255, 248, 240, 0.8), rgba(255, 248, 240, 0.8)), url('https://cdn.pixabay.com/photo/2016/09/24/09/52/dog-1692790_1280.jpg') no-repeat center center/cover;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+#inicio h2 {
+    font-size: 2.8rem;
+    color: var(--cor-destaque);
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+#inicio p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    margin-top: 15px;
+}
+
+/* 2. SOBRE NÓS */
+#sobre-nos .about-content {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    text-align: left;
+    padding: 20px;
+    background-color: var(--cor-card);
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+#sobre-nos .about-content p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: center; 
+}
+
+/* 3. CONTADORES DE IMPACTO (#impacto) */
+.impact-section {
+    background-color: var(--cor-secundaria); 
+    padding: 60px 20px;
+}
+
+.counter-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.impact-counter {
+    background-color: var(--cor-card);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 200px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.impact-counter:hover {
+    transform: scale(1.05);
+}
+
+.impact-counter .number {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem;
+    color: var(--cor-destaque); 
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.impact-counter p {
+    font-size: 1.1rem;
+    color: var(--cor-texto);
+    margin: 0;
+}
+
+/* 4. ANIMAIS (Cards e Filtros) */
+.filters {
+    margin-bottom: 30px;
+}
+
+.filters select {
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.pet-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--cor-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 280px; 
+    text-align: left;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 5px;
+    color: var(--cor-texto);
+    font-size: 1.5rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.card .location {
+    font-weight: bold;
+    color: var(--cor-destaque);
+    margin-bottom: 15px;
+}
+
+.adopt-link {
+    text-decoration: none;
+    display: block; 
+}
+
+.card button {
+    background-color: var(--cor-botao);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.card button:hover {
+    background-color: #3cb0a3;
+}
+
+/* 5. ACOLHER (Lar Temporário) */
+#acolher p {
+    max-width: 800px;
+    margin: 15px auto;
+    font-size: 1.1rem;
+}
+
+#acolher .note {
+    font-style: italic;
+    color: #666;
+    margin-top: 20px;
+}
+
+/* 6. APOIAR (Doações, Voluntário, Localização) */
+#apoiar .support-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.support-item {
+    background-color: var(--cor-card);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 400px;
+    text-align: center;
+}
+
+.support-item h3 {
+    color: var(--cor-destaque);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* PIX e QR CODE */
+.pix-area {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+}
+
+.pix-key-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    word-break: break-all;
+}
+
+.copy-button {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.copy-button:hover {
+    background-color: #90c7c9;
+}
+
+.qr-code-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.qr-code-image {
+    width: 150px; 
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    margin: 10px auto 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Formulário Voluntário */
+.volunteer-form input[type="text"], 
+.volunteer-form input[type="email"], 
+.volunteer-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.contact-info {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.contact-info p {
+    margin: 8px 0;
+}
+
+/* CARD DE LOCALIZAÇÃO (Mapa) */
+.map-container {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden; 
+    border: 1px solid #ddd;
+}
+
+.map-container iframe {
+    display: block; 
+}
+
+.address-info {
+    text-align: left;
+    padding: 10px 0;
+}
+
+.address-info h4 {
+    color: var(--cor-botao); 
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.address-info p {
+    margin: 4px 0;
+}
+
+.note-location {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* 7. FAQ (ACORDEÃO) */
+.accordion-container {
+    max-width: 800px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.accordion-item {
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--cor-card);
+    overflow: hidden; 
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #f5f5f5;
+    color: var(--cor-texto);
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.accordion-header:hover {
+    background-color: #eee;
+}
+
+.accordion-header .icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.accordion-content {
+    padding: 0 20px;
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+/* Classe ativada via JavaScript */
+.accordion-content.active {
+    max-height: 500px; 
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+}
+
+.accordion-content p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background-color: var(--cor-footer);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column; 
+        padding: 20px;
+        gap: 10px;
+    }
+    
+    header h1 {
+        margin-bottom: 5px;
+    }
+
+    .support-item {
+        width: 100%;
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    #inicio h2 {
+        font-size: 2rem;
+    }
+
+    .pet-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        width: 80%;
+    }
+    
+    .button-cta, .button-secondary {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .support-grid {
+        gap: 20px;
+    }
+    
+    .counter-grid {
+        gap: 20px;
+    }
+    .impact-counter {
+        width: 100%; 
+    }
+}
